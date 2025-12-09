@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .form-container {
+            width: 380px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Submitted output section */
+        .output-box {
+            width: 450px;
+            margin-top: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Online Registration Form</h2>
+
+        <form id="regForm">
+            <label>Full Name</label>
+            <input type="text" id="fullname" required>
+
+            <label>Email</label>
+            <input type="email" id="email" required>
+
+            <label>Phone</label>
+            <input type="text" id="phone" maxlength="10" required>
+
+            <label>Date of Birth</label>
+            <input type="date" id="dob" required>
+
+            <label>Address</label>
+            <textarea id="address" required></textarea>
+
+            <button type="submit">Submit Application</button>
+        </form>
+    </div>
+
+    <!-- OUTPUT SECTION -->
+    <div id="result" class="output-box" style="display:none;">
+        <h2>Application Submitted Successfully</h2>
+        <p><b>Name:</b> <span id="r_name"></span></p>
+        <p><b>Email:</b> <span id="r_email"></span></p>
+        <p><b>Phone:</b> <span id="r_phone"></span></p>
+        <p><b>Date of Birth:</b> <span id="r_dob"></span></p>
+        <p><b>Address:</b> <span id="r_address"></span></p>
+    </div>
+
+    <script>
+        document.getElementById("regForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("fullname").value;
+            let email = document.getElementById("email").value;
+            let phone = document.getElementById("phone").value;
+            let dob = document.getElementById("dob").value;
+            let address = document.getElementById("address").value;
+
+            // Phone validation: must be 10 digits
+            if (phone.length !== 10 || isNaN(phone)) {
+                alert("Phone number must be exactly 10 digits.");
+                return;
+            }
+
+            // Show submitted data
+            document.getElementById("r_name").innerText = name;
+            document.getElementById("r_email").innerText = email;
+            document.getElementById("r_phone").innerText = phone;
+            document.getElementById("r_dob").innerText = dob;
+            document.getElementById("r_address").innerText = address;
+
+            document.getElementById("result").style.display = "block";
+        });
+    </script>
+
+</body>
+</html>
